@@ -1,0 +1,325 @@
+1.Arithmetic operators
+return a + b
+def sub(c,d):
+    return c - d
+def mul(e,f):
+    return e * f
+def div(g,h):
+    return g / h
+print("==================")
+print("1. TO PERFORM ADDITION")
+print("2. TO PERFORM SUBTRACTION")
+print("3. TO PERFORM MULTIPICATION")
+print("4. TO PERFORM DIVISION")
+print("5. EXIT")
+print("===def add(a,b):    ==============")
+while(1):
+   choice = int(input("Enter Your choice:"))
+   if choice ==1:
+      a=int(input("Enter the 1st value:"))
+      b=int(input("Enter the 2nd value:"))
+      print("Addition =",add(a,b))
+   elif choice ==2:
+      c=int(input("Enter the 1st value:"))
+      d=int(input("Enter the 2nd value:"))
+      print("Subtraction =",sub(c,d))
+   elif choice ==3:
+      e=int(input("Enter the 1st value:"))
+      f=int(input("Enter the 2nd value:"))
+      print("Multiplication=",mul(e,f))
+   elif choice ==4:
+      g=int(input("Enter the 1st value:"))
+      h=int(input("Enter the 2nd value:"))
+      if h != 0:
+         print("Division =",div(g,h))
+      else:
+          print("Division by zero is not possible")
+   elif choice ==5:
+      print("Exited")
+      break
+   else:
+      print("Wrong choice")
+
+OUTPUT:
+1. TO PERFORM ADDITION
+2. TO PERFORM SUBTRACTION
+3. TO PERFORM MULTIPICATION
+4. TO PERFORM DIVISION
+5. EXIT
+=================
+Enter Your choice: 1
+Enter the 1st value: 87
+Enter the 2nd value: 67
+Addition = 154
+Enter Your choice: 2
+Enter the 1st value: 45
+Enter the 2nd value: 32
+Subtraction = 13
+Enter Your choice: 3
+Enter the 1st value: 37
+Enter the 2nd value: 4
+Multiplication = 1184
+Enter Your choice: 4
+Enter the 1st value: 45678
+Enter the 2nd value: 8
+Division = 5709.75
+Enter Your choice: 5
+Exited
+
+
+
+
+2.STRING
+def strlen(str):
+ counter = 0
+    while str[counter:]:
+        counter += 1
+    return counter
+def strrev(str):
+    rstr = ""
+    l = strlen(str)
+    while l > 0:
+        rstr = rstr + str[l-1]
+        l = l - 1
+    return rstr
+def strcat(st1, st2):
+    return st1 + st2
+def strcmp(st1, st2):
+    if st1 == st2:
+        print(st1 + " and " + st2 + " are same")
+ elif st1 > st2:
+        print(st1 + " comes after " + st2 + " in the Dictionary")
+ else:
+        print(st1 + " comes before " + st2 + " in the Dictionary")
+print("String Functions:")
+print("1. String Length")
+print("2. String Reverse")
+print("3. String Concatenation")
+print("4. String Comparison")
+print("5. Exit")
+while True:
+    n = int(input("Enter your Choice: "))
+ if n == 1:
+        str = input("Enter a string: ")
+        print("Length of the string is:", strlen(str))
+ elif n == 2:
+        str = input("Enter a string: ")
+        print("Reversed string is:", strrev(str))
+ elif n == 3:
+        str1 = input("Enter the first string: ")
+        str2 = input("Enter the second string: ")
+ print("Concatenated string is:", strcat(str1, str2))
+ elif n == 4:
+        str1 = input("Enter the first string: ")
+        str2 = input("Enter the second string: ")
+        strcmp(str1, str2)
+ elif n == 5:
+        print("Exited")
+        break
+ else:
+        print("Invalid choice")
+OUTPUT:
+String Functions:
+1. String Length
+2. String Reverse
+3. String Concatenation
+4. String Comparison
+5. Exit
+Enter your Choice: 1
+Enter a string: python
+Length of the string is: 6
+Enter your Choice: 2
+Enter a string: hello
+Reversed string is: olleh
+Enter your Choice: 3
+Enter the first string: computer
+Enter the second string: science
+Concatenated string is: computerscience
+Enter your Choice: 4
+Enter the first string: good
+Enter the second string: evening
+good comes after evening in the Dictionary
+Enter your Choice: 5
+Exited
+
+3.LIST
+A = [[1, 2, 3], [5, 3, 1], [7, 9, 8]]
+B = [[3, 4], [12, 4], [8, 14]]
+p = len(A)
+q = len(A[0])
+t = len(B)
+r = len(B[0])
+if (q != t):
+    print("Error! Matrix sizes are not compatible")
+    quit()
+C = []
+for row in range(p):
+    curr_row = []
+    for col in range(r):
+        curr_row.append(0)
+    C.append(curr_row)
+for i in range(p):
+    for j in range(r):
+        curr_val = 0
+        for k in range(q):
+          curr_val += A[i][k] * B[k][j]
+        C[i][j] = curr_val
+print(C)
+
+OUTPUT:
+[[51, 54], [59, 46], [193, 176]]
+
+
+4.INHERITANCE
+class Student:
+    def getStudentDetails(self):
+        self.rollno = input("Enter Roll number:")
+        self.name = input("Enter Name:") 
+        self.physics = int(input("Enter Physics Marks:")) 
+        self.chemistry = int(input("Enter Chemistry Marks:")) 
+        self.maths = int(input("Enter Maths Marks:")) 
+class SDetails(Student):
+    def printResult(self):
+        self.percentage = (int)((self.physics + self.chemistry +self.maths)/ 300*100)
+        print(self.rollno, self.name, self.percentage)
+S1 = SDetails()
+S1.getStudentDetails()
+print("Result : ")
+S1.printResult()
+if (S1.percentage > 70):
+    S1.physics += 9
+print("Result after adding grace marks...")
+S1.printResult()
+
+OUTPUT:
+Enter Roll Number: 101
+Enter Name: raj
+Enter Physics Marks: 87
+Enter Chemistry Marks: 89
+Enter Maths Marks: 95
+Result : 
+101 raj 90
+Result after adding grace marks...
+101 raj 93
+
+5.TUPLE
+tuple1 = (10,20,30,40,50)
+tuple2 = (60,70,80,)
+print("\nFirst Tuple:", tuple1)
+print("\nSecond Tuple:", tuple2)
+tuple3 = tuple1 + tuple2
+print("\nAfter Concatenation:", tuple3)
+tuple4 = tuple2 * 2
+print("\nAfter Repetition:", tuple4)
+print("\nFirst Three Elements:", tuple3[:3])
+print("Last Three Elements:", tuple3[-3:])
+if 40 in tuple3:
+    print("\n40 is present in the tuple")
+else:
+    print("\n40 is not present in the tuple")
+tuple5 = (10,20,30,20,40,20,50)
+print("\nTuple:",tuple5)
+print("Count of 20:", tuple5.count(20))
+print("\nIndex of 40:", tuple3.index(40))
+print("\nMaximum Value:", max(tuple3))
+print("\nMinimum Value:", min(tuple3))
+tuple6 = tuple(sorted(tuple3))
+print("\nSorted Tuple:", tuple6)
+print("Elements in the tuple:")
+for x in tuple6:
+    print(x)
+print("\nLength of Tuple:", len(tuple6))
+
+OUTPUT:
+First Tuple: (10, 20, 30, 40, 50)
+
+Second Tuple: (60, 70, 80)
+
+After Concatenation: (10, 20, 30, 40, 50, 60, 70, 80)
+
+After Repetition: (60, 70, 80, 60, 70, 80)
+
+First Three Elements: (10, 20, 30)
+Last Three Elements: (60, 70, 80)
+
+40 is present in the tuple
+
+Tuple: (10, 20, 30, 20, 40, 20, 50)
+Count of 20: 3
+
+Index of 40: 3
+
+Maximum Value: 80
+
+Minimum Value: 10
+
+Sorted Tuple: (10, 20, 30, 40, 50, 60, 70, 80)
+Elements in the tuple:
+10
+20
+30
+40
+50
+60
+70
+80
+
+Length of Tuple: 8
+
+
+6.DICTIONARY
+student["Name"] = input("Enter name: ")
+student["Age"] = int(input("Enter age: "))
+student["Department"] = input("Enter department: ")
+student["Mark"] = int(input("Enter mark: "))
+print("Student Details:", student)
+print("Name:", student.get("Name"))
+student["City"] = input("Enter city: ")
+student["Mark"] = int(input("Enter updated mark: "))
+print("Updated Dictionary:", student)
+print("Keys:", list(student.keys()))
+print("Values:", list(student.values()))
+student.pop("Age")
+print("After Removing Age:", student)
+
+
+7.MODULES
+with open("college_utils.py", "w") as f:
+    f.write("""
+def calculate_percentage(marks):
+    return sum(marks) / len(marks)
+
+def get_grade(percentage):
+    if percentage >= 90:
+        return "O (Outstanding)"
+    elif percentage >= 75:
+        return "A (Distinction)"
+    elif percentage >= 50:
+        return "B (Pass)"
+    return "F (Fail)"
+""")
+
+import college_utils
+
+print("--- College Result Portal ---")
+name = input("Enter Student Name: ")
+marks = [float(input(f"Enter Subject {i} marks: ")) for i in range(1, 4)]
+
+avg = college_utils.calculate_percentage(marks)
+grade = college_utils.get_grade(avg)
+
+print(f"\nStudent: {name}")
+print(f"Percentage: {avg:.2f}%")
+print(f"Final Grade: {grade}")
+
+OUTPUT:
+--- College Result Portal ---
+Enter Student Name: DIYA
+Enter Subject 1 marks: 90
+Enter Subject 2 marks: 98
+Enter Subject 3 marks: 99
+
+Student: DIYA
+Percentage: 95.67%
+Final Grade: O (Outstanding)
+
